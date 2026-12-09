@@ -1,0 +1,179 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:ControlWattPE.VistaModelo"
+             x:Class="ControlWattPE.Vistas.MenuPrincipal"
+             x:DataType="vm:VistaModeloMenuPrincipal"
+             Shell.NavBarIsVisible="False">
+    <Border Margin="6"
+            Stroke="DarkGreen"
+            StrokeThickness="3"
+            StrokeShape="RoundRectangle 10"
+            BackgroundColor="Honeydew">
+        <Grid ColumnDefinitions="0.42*, 0.58*"
+              RowDefinitions="Auto, *, Auto"
+              Padding="6"
+              ColumnSpacing="8"
+              RowSpacing="8">
+
+            <Border Grid.Column="0"
+                    Grid.Row="0"
+                    Grid.RowSpan="3"
+                    BackgroundColor="White"
+                    Stroke="MediumSeaGreen"
+                    StrokeThickness="2.5"
+                    StrokeShape="RoundRectangle 10"
+                    Padding="8">
+                <ScrollView VerticalScrollBarVisibility="Never">
+                    <VerticalStackLayout Spacing="10"
+                                         VerticalOptions="Center"
+                                         Padding="0,4">
+                        <VerticalStackLayout Spacing="4"
+                                             HorizontalOptions="Center"
+                                             Margin="0,2,0,4">
+                            <Image Source="logo_controlwatt.png"
+                                   WidthRequest="56"
+                                   HeightRequest="56"
+                                   Aspect="AspectFit"
+                                   HorizontalOptions="Center" />
+                            <Label Text="ControlWatt PE"
+                                   FontSize="14"
+                                   FontFamily="OpenSansSemibold"
+                                   TextColor="DarkGreen"
+                                   HorizontalOptions="Center"
+                                   HorizontalTextAlignment="Center" />
+                        </VerticalStackLayout>
+
+                        <Button x:Name="BtnElectrodomestico"
+                                Text="Registrar Electrodoméstico"
+                                ImageSource="icono_electrodomestico.png"
+                                ContentLayout="Left,6"
+                                BackgroundColor="SeaGreen"
+                                TextColor="White"
+                                FontFamily="OpenSansSemibold"
+                                FontSize="13"
+                                CornerRadius="10"
+                                MinimumHeightRequest="48"
+                                Padding="8,8"
+                                LineBreakMode="WordWrap"
+                                Command="{Binding IrARegistrarCommand}" />
+
+                        <Button x:Name="BtnConsumos"
+                                Text="Consumos"
+                                ImageSource="icono_consumos.png"
+                                ContentLayout="Left,6"
+                                BackgroundColor="SeaGreen"
+                                TextColor="White"
+                                FontFamily="OpenSansSemibold"
+                                FontSize="13"
+                                CornerRadius="10"
+                                MinimumHeightRequest="48"
+                                Padding="8,8"
+                                LineBreakMode="WordWrap"
+                                Command="{Binding IrAConsumosCommand}" />
+
+                        <Button x:Name="BtnHistorial"
+                                Text="Historial"
+                                ImageSource="icono_historial.png"
+                                ContentLayout="Left,6"
+                                BackgroundColor="SeaGreen"
+                                TextColor="White"
+                                FontFamily="OpenSansSemibold"
+                                FontSize="13"
+                                CornerRadius="10"
+                                MinimumHeightRequest="48"
+                                Padding="8,8"
+                                LineBreakMode="WordWrap"
+                                Command="{Binding IrAHistorialCommand}" />
+
+                        <Button x:Name="BtnPerfiles"
+                                Text="Perfiles eléctricos"
+                                ImageSource="icono_perfiles.png"
+                                ContentLayout="Left,6"
+                                BackgroundColor="SeaGreen"
+                                TextColor="White"
+                                FontFamily="OpenSansSemibold"
+                                FontSize="13"
+                                CornerRadius="10"
+                                MinimumHeightRequest="48"
+                                Padding="8,8"
+                                LineBreakMode="WordWrap"
+                                Command="{Binding IrAPerfilesCommand}" />
+
+                        <Button x:Name="BtnPresupuesto"
+                                Text="Presupuesto"
+                                ImageSource="icono_presupuesto.png"
+                                ContentLayout="Left,6"
+                                BackgroundColor="SeaGreen"
+                                TextColor="White"
+                                FontFamily="OpenSansSemibold"
+                                FontSize="13"
+                                CornerRadius="10"
+                                MinimumHeightRequest="48"
+                                Padding="8,8"
+                                LineBreakMode="WordWrap"
+                                Command="{Binding IrAPresupuestoCommand}" />
+                    </VerticalStackLayout>
+                </ScrollView>
+            </Border>
+
+            <Grid Grid.Column="1"
+                  Grid.Row="0"
+                  ColumnDefinitions="*, Auto"
+                  ColumnSpacing="6">
+                <Border Grid.Column="0"
+                        BackgroundColor="SeaGreen"
+                        Stroke="DarkGreen"
+                        StrokeThickness="2"
+                        StrokeShape="RoundRectangle 10"
+                        Padding="8,12"
+                        MinimumHeightRequest="64">
+                    <Label Text="{Binding TextoBienvenida}"
+                           HorizontalOptions="Center"
+                           VerticalOptions="Center"
+                           HorizontalTextAlignment="Center"
+                           FontSize="16"
+                           FontFamily="OpenSansSemibold"
+                           TextColor="White" />
+                </Border>
+
+                <ImageButton Grid.Column="1"
+                             Source="icono_usuario.png"
+                             Aspect="AspectFit"
+                             WidthRequest="44"
+                             HeightRequest="44"
+                             HorizontalOptions="End"
+                             VerticalOptions="Start"
+                             BackgroundColor="Transparent"
+                             Command="{Binding CuentaCommand}" />
+            </Grid>
+
+            <Label Grid.Column="1"
+                   Grid.Row="1"
+                   Text="{Binding TextoRecomendacionDiaria}"
+                   VerticalOptions="Center"
+                   HorizontalOptions="Center"
+                   HorizontalTextAlignment="Center"
+                   Padding="8"
+                   FontSize="15"
+                   FontFamily="OpenSansSemibold"
+                   TextColor="DarkGreen" />
+
+            <Border Grid.Column="1"
+                    Grid.Row="2"
+                    Stroke="DarkGreen"
+                    BackgroundColor="SeaGreen"
+                    StrokeShape="RoundRectangle 10"
+                    StrokeThickness="2.5"
+                    Padding="10,12"
+                    MinimumHeightRequest="52"
+                    HorizontalOptions="Fill">
+                <Label Text="{Binding TextoConsumoPromedio}"
+                       TextColor="White"
+                       FontSize="14"
+                       FontFamily="OpenSansSemibold"
+                       VerticalOptions="Center" />
+            </Border>
+        </Grid>
+    </Border>
+</ContentPage>

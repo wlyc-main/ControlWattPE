@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="ControlWattPE.Vistas.Presupuesto"
+             Title="Presupuesto">
+    <Border Margin="6"
+            Stroke="DarkGreen"
+            StrokeThickness="3"
+            StrokeShape="RoundRectangle 10"
+            BackgroundColor="MintCream">
+        <Grid RowDefinitions="Auto,*">
+            <Border Grid.Row="0"
+                    Margin="8,8,8,0"
+                    Stroke="DarkGreen"
+                    StrokeThickness="2.5"
+                    StrokeShape="RoundRectangle 10"
+                    BackgroundColor="SeaGreen"
+                    MinimumHeightRequest="66"
+                    Padding="14,12">
+                <HorizontalStackLayout HorizontalOptions="Center" Spacing="10">
+                    <Image Source="icono_presupuesto.png"
+                           WidthRequest="28"
+                           HeightRequest="28"
+                           Aspect="AspectFit"
+                           VerticalOptions="Center" />
+                    <Label Text="Presupuesto"
+                           TextColor="White"
+                           FontFamily="OpenSansSemibold"
+                           FontSize="17"
+                           VerticalOptions="Center" />
+                </HorizontalStackLayout>
+            </Border>
+
+            <ScrollView Grid.Row="1">
+                <VerticalStackLayout Padding="12" Spacing="12">
+                    <Border BackgroundColor="White"
+                            Stroke="DarkSeaGreen"
+                            StrokeThickness="1.5"
+                            StrokeShape="RoundRectangle 10"
+                            Padding="14">
+                        <VerticalStackLayout Spacing="12">
+                            <VerticalStackLayout Spacing="4">
+                                <Label Text="Límite de presupuesto ($)"
+                                       FontFamily="OpenSansSemibold"
+                                       TextColor="DarkGreen" />
+                                <Border BackgroundColor="Honeydew"
+                                        Stroke="DarkSeaGreen"
+                                        StrokeThickness="1"
+                                        StrokeShape="RoundRectangle 10"
+                                        Padding="12,2">
+                                    <Entry Placeholder="Ej. 300"
+                                           Keyboard="Numeric"  Text="{Binding LimitePresupuestoTexto}"/>
+                                </Border>
+                            </VerticalStackLayout>
+
+                            <VerticalStackLayout Spacing="4">
+                                <Label Text="Tipo de tarifa"
+                                       FontFamily="OpenSansSemibold"
+                                       TextColor="DarkGreen" />
+                                <Border BackgroundColor="Honeydew"
+                                        Stroke="DarkSeaGreen"
+                                        StrokeThickness="1"
+                                        StrokeShape="RoundRectangle 10"
+                                        Padding="12,2">
+                                    <Picker Title="Selecciona una tarifa"
+                                            ItemsSource="{Binding TarifasDisponibles}"
+                                            SelectedItem="{Binding TarifaSeleccionada}" />
+                                </Border>
+                            </VerticalStackLayout>
+
+                            <Button Text="Fijar presupuesto"
+                                    BackgroundColor="SeaGreen"
+                                    TextColor="White"
+                                    FontFamily="OpenSansSemibold"
+                                    FontSize="14"
+                                    CornerRadius="10"
+                                    HeightRequest="46"
+                                    Padding="14,10"
+                                    Margin="0,4,0,0"
+                                    Command="{Binding GuardarPresupuestoCommand}"/>
+                        </VerticalStackLayout>
+                    </Border>
+
+                    <Border BackgroundColor="Honeydew"
+                            Stroke="SeaGreen"
+                            StrokeThickness="1.5"
+                            StrokeShape="RoundRectangle 10"
+                            Padding="14">
+                        <VerticalStackLayout Spacing="8">
+                            <Label Text="{Binding TextoPresupuestoActual}"
+                                   FontFamily="OpenSansSemibold"
+                                   FontSize="15"
+                                   TextColor="DarkGreen" />
+                            <Label Text="{Binding TextoGastoAcumulado}"
+                                   FontSize="14"
+                                   TextColor="DimGray" />
+                            <ProgressBar Progress="{Binding ProgresoPresupuesto}"
+                                         ProgressColor="{Binding ColorBarraPresupuesto}" />
+                            <Label Text="{Binding TextoEstadoPresupuesto}"
+                                   FontSize="13"
+                                   FontFamily="OpenSansSemibold"
+                                   TextColor="{Binding ColorBarraPresupuesto}" />
+                        </VerticalStackLayout>
+                    </Border>
+                </VerticalStackLayout>
+            </ScrollView>
+        </Grid>
+    </Border>
+</ContentPage>

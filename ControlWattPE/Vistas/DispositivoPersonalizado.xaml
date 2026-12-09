@@ -1,0 +1,196 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="ControlWattPE.Vistas.DispositivoPersonalizado"
+             Title="Dispositivo Personalizado">
+    <Border Margin="6"
+            Stroke="DarkGreen"
+            StrokeThickness="3"
+            StrokeShape="RoundRectangle 10"
+            BackgroundColor="MintCream">
+        <Grid RowDefinitions="Auto,*">
+            <Border Grid.Row="0"
+                    Margin="8,8,8,0"
+                    Stroke="DarkGreen"
+                    StrokeThickness="2.5"
+                    StrokeShape="RoundRectangle 10"
+                    BackgroundColor="SeaGreen"
+                    MinimumHeightRequest="66"
+                    Padding="14,12">
+                <HorizontalStackLayout HorizontalOptions="Center" Spacing="10">
+                    <Image Source="icono_personalizado.png"
+                           WidthRequest="28"
+                           HeightRequest="28"
+                           Aspect="AspectFit"
+                           VerticalOptions="Center" />
+                    <Label Text="Dispositivo personalizado"
+                           TextColor="White"
+                           FontFamily="OpenSansSemibold"
+                           FontSize="17"
+                           VerticalOptions="Center" />
+                </HorizontalStackLayout>
+            </Border>
+
+            <ScrollView Grid.Row="1">
+                <VerticalStackLayout Padding="12" Spacing="12">
+                    <Border BackgroundColor="White"
+                            Stroke="DarkSeaGreen"
+                            StrokeThickness="1.5"
+                            StrokeShape="RoundRectangle 10"
+                            Padding="14">
+                        <VerticalStackLayout Spacing="12">
+                            <VerticalStackLayout Spacing="4">
+                                <Label Text="Nombre"
+                                       FontFamily="OpenSansSemibold"
+                                       TextColor="DarkGreen" />
+                                <Border BackgroundColor="Honeydew"
+                                        Stroke="DarkSeaGreen"
+                                        StrokeThickness="1"
+                                        StrokeShape="RoundRectangle 10"
+                                        Padding="12,2">
+                                    <Entry Placeholder="Nombre del dispositivo" Text="{Binding ElectrodomesticoCreado}" />
+                                </Border>
+                            </VerticalStackLayout>
+
+                            <HorizontalStackLayout Spacing="8" VerticalOptions="Center">
+                                <CheckBox IsChecked="{Binding EsOscilante}"
+                                          Color="SeaGreen"
+                                          VerticalOptions="Center" />
+                                <Label Text="Oscilante (promedio mínimo / máximo)"
+                                       FontFamily="OpenSansSemibold"
+                                       TextColor="DarkGreen"
+                                       VerticalOptions="Center" />
+                            </HorizontalStackLayout>
+
+                            <VerticalStackLayout Spacing="4" IsVisible="{Binding NoEsOscilante}">
+                                <Label Text="Consumo (Watts)"
+                                       FontFamily="OpenSansSemibold"
+                                       TextColor="DarkGreen" />
+                                <Border BackgroundColor="Honeydew"
+                                        Stroke="DarkSeaGreen"
+                                        StrokeThickness="1"
+                                        StrokeShape="RoundRectangle 10"
+                                        Padding="12,2">
+                                    <Entry Placeholder="Ej. 150"
+                                           Keyboard="Numeric"
+                                           Text="{Binding PotenciaWatts}" />
+                                </Border>
+                            </VerticalStackLayout>
+
+                            <VerticalStackLayout Spacing="6" IsVisible="{Binding EsOscilante}">
+                                <Grid ColumnDefinitions="*,*" ColumnSpacing="10">
+                                    <VerticalStackLayout Grid.Column="0" Spacing="4">
+                                        <Label Text="Consumo mín. (W)"
+                                               FontFamily="OpenSansSemibold"
+                                               TextColor="DarkGreen" />
+                                        <Border BackgroundColor="Honeydew"
+                                                Stroke="DarkSeaGreen"
+                                                StrokeThickness="1"
+                                                StrokeShape="RoundRectangle 10"
+                                                Padding="12,2">
+                                            <Entry Placeholder="Ej. 150"
+                                                   Keyboard="Numeric"
+                                                   Text="{Binding PotenciaMinTexto}" />
+                                        </Border>
+                                    </VerticalStackLayout>
+
+                                    <VerticalStackLayout Grid.Column="1" Spacing="4">
+                                        <Label Text="Consumo máx. (W)"
+                                               FontFamily="OpenSansSemibold"
+                                               TextColor="DarkGreen" />
+                                        <Border BackgroundColor="Honeydew"
+                                                Stroke="DarkSeaGreen"
+                                                StrokeThickness="1"
+                                                StrokeShape="RoundRectangle 10"
+                                                Padding="12,2">
+                                            <Entry Placeholder="Ej. 400"
+                                                   Keyboard="Numeric"
+                                                   Text="{Binding PotenciaMaxTexto}" />
+                                        </Border>
+                                    </VerticalStackLayout>
+                                </Grid>
+                                <Label Text="{Binding TextoPromedioOscilante}"
+                                       FontSize="12"
+                                       FontFamily="OpenSansSemibold"
+                                       TextColor="SeaGreen" />
+                            </VerticalStackLayout>
+
+                            <VerticalStackLayout Spacing="4">
+                                <Label Text="Horas de uso diario"
+                                       FontFamily="OpenSansSemibold"
+                                       TextColor="DarkGreen" />
+                                <Border BackgroundColor="Honeydew"
+                                        Stroke="DarkSeaGreen"
+                                        StrokeThickness="1"
+                                        StrokeShape="RoundRectangle 10"
+                                        Padding="12,2">
+                                    <Entry Placeholder="Ej. 3"
+                                           Keyboard="Numeric"
+                                           Text="{Binding HorasUsoTexto}" />
+                                </Border>
+                            </VerticalStackLayout>
+
+                            <VerticalStackLayout Spacing="4">
+                                <Label Text="Prioridad de uso"
+                                       FontFamily="OpenSansSemibold"
+                                       TextColor="DarkGreen" />
+                                <Border BackgroundColor="Honeydew"
+                                        Stroke="DarkSeaGreen"
+                                        StrokeThickness="1"
+                                        StrokeShape="RoundRectangle 10"
+                                        Padding="12,2">
+                                    <Picker Title="Selecciona prioridad"
+                                            ItemsSource="{Binding PrioridadesDisponibles}"
+                                            SelectedItem="{Binding PrioridadSeleccionada}" />
+                                </Border>
+                            </VerticalStackLayout>
+
+                            <VerticalStackLayout Spacing="4">
+                                <Label Text="Agregar a un regulador"
+                                       FontFamily="OpenSansSemibold"
+                                       TextColor="DarkGreen" />
+                                <Border BackgroundColor="Honeydew"
+                                        Stroke="DarkSeaGreen"
+                                        StrokeThickness="1"
+                                        StrokeShape="RoundRectangle 10"
+                                        Padding="12,2">
+                                    <Picker Title="Selecciona un regulador" 
+                                            ItemsSource="{Binding ReguladoresDisponibles}"
+                                            SelectedItem="{Binding ReguladorSeleccionado}"
+                                            ItemDisplayBinding="{Binding NombreRegulador}" />
+                                </Border>
+                            </VerticalStackLayout>
+
+                            <VerticalStackLayout Spacing="4">
+                                <Label Text="Agregar a una instalación"
+                                       FontFamily="OpenSansSemibold"
+                                       TextColor="DarkGreen" />
+                                <Border BackgroundColor="Honeydew"
+                                        Stroke="DarkSeaGreen"
+                                        StrokeThickness="1"
+                                        StrokeShape="RoundRectangle 10"
+                                        Padding="12,2">
+                                    <Picker Title="Selecciona una instalación"
+                                            ItemsSource="{Binding InstalacionesDisponibles}"
+                                            SelectedItem="{Binding InstalacionSeleccionada}"
+                                            ItemDisplayBinding="{Binding NombreMostrar}" />
+                                </Border>
+                            </VerticalStackLayout>
+
+                            <Button Text="Guardar"
+                                    BackgroundColor="SeaGreen"
+                                    TextColor="White"
+                                    FontFamily="OpenSansSemibold"
+                                    FontSize="14"
+                                    CornerRadius="10"
+                                    HeightRequest="46"
+                                    Padding="14,10"
+                                    Margin="0,4,0,0"
+                                    Command="{Binding RegistrarCommand}" />
+                        </VerticalStackLayout>
+                    </Border>
+                </VerticalStackLayout>
+            </ScrollView>
+        </Grid>
+    </Border>
+</ContentPage>

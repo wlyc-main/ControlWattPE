@@ -1,0 +1,213 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:ControlWattPE.VistaModelo"
+             x:Class="ControlWattPE.Vistas.InicioSesion"
+             x:DataType="vm:VistaModeloInicioSesion"
+             Shell.NavBarIsVisible="False">
+    <Grid BackgroundColor="MintCream">
+        <ScrollView>
+            <VerticalStackLayout VerticalOptions="Center" Padding="16,64,16,20">
+                <Border x:Name="BrdContenedor"
+                        BackgroundColor="SeaGreen"
+                        Stroke="DarkGreen"
+                        StrokeThickness="3"
+                        StrokeShape="RoundRectangle 28"
+                        Padding="20"
+                        MaximumWidthRequest="420"
+                        HorizontalOptions="Fill">
+                    <Grid>
+                        <VerticalStackLayout x:Name="VistaLogin" Spacing="12" IsVisible="True">
+                            <Image Source="logo_controlwatt_blanco.png"
+                                   WidthRequest="104"
+                                   HeightRequest="104"
+                                   Aspect="AspectFit"
+                                   HorizontalOptions="Center" />
+
+                            <Label Text="ControlWatt PE"
+                                   FontSize="26"
+                                   FontFamily="OpenSansSemibold"
+                                   TextColor="White"
+                                   HorizontalOptions="Center"
+                                   HorizontalTextAlignment="Center" />
+
+                            <Label Text="Inicio de Sesión"
+                                   FontSize="18"
+                                   TextColor="Honeydew"
+                                   HorizontalOptions="Center"
+                                   HorizontalTextAlignment="Center"
+                                   Margin="0,0,0,4" />
+
+                            <VerticalStackLayout Spacing="4">
+                                <Label Text="Usuario:"
+                                       FontFamily="OpenSansSemibold"
+                                       TextColor="White" />
+                                <Border BackgroundColor="White"
+                                        Stroke="DarkGreen"
+                                        StrokeThickness="1.5"
+                                        StrokeShape="RoundRectangle 10"
+                                        Padding="10,0">
+                                    <Entry x:Name="EntUser"
+                                           Placeholder="Ingresa tu usuario"
+                                           Text="{Binding DatosLogin.NombreUsuario}"
+                                           ReturnType="Next" />
+                                </Border>
+                            </VerticalStackLayout>
+
+                            <VerticalStackLayout Spacing="4">
+                                <Label Text="Contraseña:"
+                                       FontFamily="OpenSansSemibold"
+                                       TextColor="White" />
+                                <Border BackgroundColor="White"
+                                        Stroke="DarkGreen"
+                                        StrokeThickness="1.5"
+                                        StrokeShape="RoundRectangle 10"
+                                        Padding="10,0">
+                                    <Entry x:Name="EntPasswd"
+                                           Placeholder="Ingresa tu contraseña"
+                                           IsPassword="True"
+                                           Text="{Binding DatosLogin.Contrasena}"
+                                           ReturnType="Done"
+                                           ReturnCommand="{Binding IniciarSesionCommand}" />
+                                </Border>
+                            </VerticalStackLayout>
+
+                            <ActivityIndicator Color="White"
+                                               IsRunning="{Binding EstaOcupado}"
+                                               IsVisible="{Binding EstaOcupado}"
+                                               HorizontalOptions="Center" />
+
+                            <Grid ColumnDefinitions="*,*" ColumnSpacing="10" Margin="0,6,0,0">
+                                <Button Grid.Column="0"
+                                        x:Name="BtnIniciarSesion"
+                                        Text="Iniciar Sesión"
+                                        BackgroundColor="DarkGreen"
+                                        TextColor="White"
+                                        BorderColor="Honeydew"
+                                        BorderWidth="1"
+                                        FontFamily="OpenSansSemibold"
+                                        FontSize="13"
+                                        CornerRadius="10"
+                                        HeightRequest="46"
+                                        Padding="8,10"
+                                        Command="{Binding IniciarSesionCommand}" />
+                                <Button Grid.Column="1"
+                                        x:Name="BtnRegistro"
+                                        Text="Registrarse"
+                                        BackgroundColor="White"
+                                        TextColor="DarkGreen"
+                                        BorderColor="DarkGreen"
+                                        BorderWidth="1"
+                                        FontFamily="OpenSansSemibold"
+                                        FontSize="13"
+                                        CornerRadius="10"
+                                        HeightRequest="46"
+                                        Padding="8,10"
+                                        Clicked="BtnRegistro_Clicked" />
+                            </Grid>
+                        </VerticalStackLayout>
+
+                        <VerticalStackLayout x:Name="VistaRegistro" Spacing="12" IsVisible="False">
+                            <Image Source="logo_controlwatt_blanco.png"
+                                   WidthRequest="104"
+                                   HeightRequest="104"
+                                   Aspect="AspectFit"
+                                   HorizontalOptions="Center" />
+
+                            <Label Text="ControlWatt PE"
+                                   FontSize="26"
+                                   FontFamily="OpenSansSemibold"
+                                   TextColor="White"
+                                   HorizontalOptions="Center"
+                                   HorizontalTextAlignment="Center" />
+
+                            <Label Text="Crear Cuenta"
+                                   FontSize="18"
+                                   TextColor="Honeydew"
+                                   HorizontalOptions="Center"
+                                   HorizontalTextAlignment="Center"
+                                   Margin="0,0,0,4" />
+
+                            <VerticalStackLayout Spacing="4">
+                                <Label Text="Usuario:"
+                                       FontFamily="OpenSansSemibold"
+                                       TextColor="White" />
+                                <Border BackgroundColor="White"
+                                        Stroke="DarkGreen"
+                                        StrokeThickness="1.5"
+                                        StrokeShape="RoundRectangle 10"
+                                        Padding="10,0">
+                                    <Entry x:Name="EntRegistroUser"
+                                           Placeholder="Crea un usuario"
+                                           Text="{Binding DatosRegistro.NombreUsuario}"
+                                           ReturnType="Next" />
+                                </Border>
+                            </VerticalStackLayout>
+
+                            <VerticalStackLayout Spacing="4">
+                                <Label Text="Contraseña:"
+                                       FontFamily="OpenSansSemibold"
+                                       TextColor="White" />
+                                <Border BackgroundColor="White"
+                                        Stroke="DarkGreen"
+                                        StrokeThickness="1.5"
+                                        StrokeShape="RoundRectangle 10"
+                                        Padding="10,0">
+                                    <Entry x:Name="EntRegistroPasswd"
+                                           Placeholder="Crea una contraseña"
+                                           IsPassword="True"
+                                           Text="{Binding DatosRegistro.Contrasena}"
+                                           ReturnType="Done"
+                                           ReturnCommand="{Binding RegistrarUsuarioCommand}" />
+                                </Border>
+                            </VerticalStackLayout>
+
+                            <ActivityIndicator Color="White"
+                                               IsRunning="{Binding EstaOcupado}"
+                                               IsVisible="{Binding EstaOcupado}"
+                                               HorizontalOptions="Center" />
+
+                            <Grid ColumnDefinitions="*,*" ColumnSpacing="10" Margin="0,6,0,0">
+                                <Button Grid.Column="0"
+                                        x:Name="BtnCrearCuenta"
+                                        Text="Crear Cuenta"
+                                        BackgroundColor="DarkGreen"
+                                        TextColor="White"
+                                        BorderColor="Honeydew"
+                                        BorderWidth="1"
+                                        FontFamily="OpenSansSemibold"
+                                        FontSize="13"
+                                        CornerRadius="10"
+                                        HeightRequest="46"
+                                        Padding="8,10"
+                                        Command="{Binding RegistrarUsuarioCommand}" />
+                                <Button Grid.Column="1"
+                                        x:Name="BtnVolver"
+                                        Text="Volver"
+                                        BackgroundColor="White"
+                                        TextColor="DarkGreen"
+                                        BorderColor="DarkGreen"
+                                        BorderWidth="1"
+                                        FontFamily="OpenSansSemibold"
+                                        FontSize="13"
+                                        CornerRadius="10"
+                                        HeightRequest="46"
+                                        Padding="8,10"
+                                        Clicked="BtnVolver_Clicked" />
+                            </Grid>
+                        </VerticalStackLayout>
+                    </Grid>
+                </Border>
+            </VerticalStackLayout>
+        </ScrollView>
+
+        <ImageButton Source="logo_controlwatt.png"
+                     Aspect="AspectFit"
+                     WidthRequest="44"
+                     HeightRequest="44"
+                     HorizontalOptions="Start"
+                     VerticalOptions="Start"
+                     Margin="14,14,0,0"
+                     BackgroundColor="Transparent" />
+    </Grid>
+</ContentPage>

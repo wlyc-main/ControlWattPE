@@ -1,0 +1,144 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="ControlWattPE.Vistas.HistorialConsumo"
+             Title="Historial">
+    <Border Margin="6"
+            Stroke="DarkGreen"
+            StrokeThickness="3"
+            StrokeShape="RoundRectangle 10"
+            BackgroundColor="MintCream">
+        <Grid RowDefinitions="Auto,*">
+            <Border Grid.Row="0"
+                    Margin="8,8,8,0"
+                    Stroke="DarkGreen"
+                    StrokeThickness="2.5"
+                    StrokeShape="RoundRectangle 10"
+                    BackgroundColor="SeaGreen"
+                    MinimumHeightRequest="66"
+                    Padding="14,12">
+                <HorizontalStackLayout HorizontalOptions="Center" Spacing="10">
+                    <Image Source="icono_historial.png"
+                           WidthRequest="28"
+                           HeightRequest="28"
+                           Aspect="AspectFit"
+                           VerticalOptions="Center" />
+                    <Label Text="Historial de Consumo"
+                           TextColor="White"
+                           FontFamily="OpenSansSemibold"
+                           FontSize="17"
+                           VerticalOptions="Center" />
+                </HorizontalStackLayout>
+            </Border>
+
+            <ScrollView Grid.Row="1">
+                <VerticalStackLayout Padding="12" Spacing="12">
+                    <Border BackgroundColor="White"
+                            Stroke="DarkSeaGreen"
+                            StrokeThickness="1.5"
+                            StrokeShape="RoundRectangle 10"
+                            Padding="14">
+                        <VerticalStackLayout Spacing="10">
+                            <Label Text="{Binding TextoTotalDispositivos}"
+                                   FontFamily="OpenSansSemibold"
+                                   FontSize="15"
+                                   TextColor="DarkGreen" />
+
+                            <Grid ColumnDefinitions="*,*" ColumnSpacing="8">
+                                <Button Grid.Column="0"
+                                        Text="Exportar lista"
+                                        BackgroundColor="SeaGreen"
+                                        TextColor="White"
+                                        FontFamily="OpenSansSemibold"
+                                        FontSize="13"
+                                        CornerRadius="10"
+                                        HeightRequest="42"
+                                        Padding="8,6"
+                                        Command="{Binding ExportarCommand}" />
+                                <Button Grid.Column="1"
+                                        Text="Importar lista"
+                                        BackgroundColor="DarkGreen"
+                                        TextColor="White"
+                                        FontFamily="OpenSansSemibold"
+                                        FontSize="13"
+                                        CornerRadius="10"
+                                        HeightRequest="42"
+                                        Padding="8,6"
+                                        Command="{Binding ImportarCommand}" />
+                            </Grid>
+
+                            <Button Text="Borrar historial"
+                                    BackgroundColor="DarkGreen"
+                                    TextColor="White"
+                                    FontFamily="OpenSansSemibold"
+                                    FontSize="13"
+                                    CornerRadius="10"
+                                    HeightRequest="42"
+                                    Padding="8,6"
+                                    Command="{Binding BorrarHistorialCommand}" />
+                        </VerticalStackLayout>
+                    </Border>
+
+                    <Border BackgroundColor="White"
+                            Stroke="DarkSeaGreen"
+                            StrokeThickness="1.5"
+                            StrokeShape="RoundRectangle 10"
+                            Padding="14">
+                        <VerticalStackLayout Spacing="10">
+                            <Grid ColumnDefinitions="1.4*,0.8*,0.8*">
+                                <Label Grid.Column="0"
+                                       Text="Electrodoméstico"
+                                       FontFamily="OpenSansSemibold"
+                                       TextColor="DarkGreen" />
+                                <Label Grid.Column="1"
+                                       Text="Watts"
+                                       FontFamily="OpenSansSemibold"
+                                       TextColor="DarkGreen"
+                                       HorizontalTextAlignment="Center" />
+                                <Label Grid.Column="2"
+                                       Text="Horas"
+                                       FontFamily="OpenSansSemibold"
+                                       TextColor="DarkGreen"
+                                       HorizontalTextAlignment="End" />
+                            </Grid>
+
+                            <BoxView HeightRequest="1"
+                                     BackgroundColor="DarkSeaGreen" />
+
+                            <Label Text="No hay electrodomésticos registrados."
+                                   FontSize="14"
+                                   TextColor="DimGray"
+                                   HorizontalTextAlignment="Center"
+                                   Margin="0,8,0,4" 
+                                   IsVisible="{Binding SinRegistros}" />
+
+                            <CollectionView ItemsSource="{Binding Electrodomesticos}"
+                                            SelectionMode="Single"
+                                            SelectedItem="{Binding ElectrodomesticoSeleccionado}">
+                                <CollectionView.ItemTemplate>
+                                    <DataTemplate>
+                                        <Grid ColumnDefinitions="1.4*,0.8*,0.8*" Padding="4,8">
+                                            <Label Grid.Column="0"
+                                                Text="{Binding NombreElectrodomestico}"
+                                                TextColor="DarkGreen"
+                                                FontFamily="OpenSansSemibold" />
+                                            <Label Grid.Column="1"
+                                                Text="{Binding potenciaWatts, StringFormat='{0:0.##} W'}"
+                                                TextColor="DimGray"
+                                                HorizontalTextAlignment="Center" />
+                                            <Label Grid.Column="2"
+                                                Text="{Binding HorasUso}"
+                                                TextColor="DimGray"
+                                                HorizontalTextAlignment="End" />
+                                        </Grid>
+                                    </DataTemplate>
+                                </CollectionView.ItemTemplate>
+                            </CollectionView>
+
+                        </VerticalStackLayout>
+                    </Border>
+                </VerticalStackLayout>
+            </ScrollView>
+        </Grid>
+    </Border>
+</ContentPage>

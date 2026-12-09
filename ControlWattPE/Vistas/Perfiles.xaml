@@ -1,0 +1,272 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="ControlWattPE.Vistas.Perfiles"
+             Title="Perfiles Eléctricos">
+    <Border Margin="6"
+            Stroke="DarkGreen"
+            StrokeThickness="3"
+            StrokeShape="RoundRectangle 10"
+            BackgroundColor="MintCream">
+        <Grid RowDefinitions="Auto,*">
+            <Border Grid.Row="0"
+                    Margin="8,8,8,0"
+                    Stroke="DarkGreen"
+                    StrokeThickness="2.5"
+                    StrokeShape="RoundRectangle 10"
+                    BackgroundColor="SeaGreen"
+                    MinimumHeightRequest="66"
+                    Padding="14,12">
+                <HorizontalStackLayout HorizontalOptions="Center" Spacing="10">
+                    <Image Source="icono_perfiles.png"
+                           WidthRequest="28"
+                           HeightRequest="28"
+                           Aspect="AspectFit"
+                           VerticalOptions="Center" />
+                    <Label Text="Perfiles Eléctricos"
+                           TextColor="White"
+                           FontFamily="OpenSansSemibold"
+                           FontSize="17"
+                           VerticalOptions="Center" />
+                </HorizontalStackLayout>
+            </Border>
+
+            <ScrollView Grid.Row="1">
+                <VerticalStackLayout Padding="12" Spacing="12">
+                    <!-- Perfiles de Regulador -->
+                    <Border BackgroundColor="White"
+                            Stroke="DarkSeaGreen"
+                            StrokeThickness="1.5"
+                            StrokeShape="RoundRectangle 10"
+                            Padding="14">
+                        <VerticalStackLayout Spacing="10">
+                            <Label Text="Perfiles de regulador"
+                                   FontFamily="OpenSansSemibold"
+                                   FontSize="15"
+                                   TextColor="DarkGreen" />
+                            <Border BackgroundColor="Honeydew"
+                                    Stroke="DarkSeaGreen"
+                                    StrokeThickness="1"
+                                    StrokeShape="RoundRectangle 10"
+                                    Padding="12,2">
+                                <Picker Title="Selecciona un regulador"
+                                        ItemsSource="{Binding PerfilesGuardados}"
+                                        SelectedItem="{Binding ReguladorSeleccionado}"
+                                        ItemDisplayBinding="{Binding NombreRegulador}" />
+                            </Border>
+
+                            <Border BackgroundColor="Honeydew"
+                                    Stroke="SeaGreen"
+                                    StrokeThickness="1.5"
+                                    StrokeShape="RoundRectangle 10"
+                                    Padding="12">
+                                <VerticalStackLayout Spacing="6">
+                                    <Label Text="{Binding TextoCapacidadRegulador}"
+                                           FontFamily="OpenSansSemibold"
+                                           FontSize="14"
+                                           TextColor="DarkGreen" />
+                                    <Label Text="{Binding TextoConsumoRegulador}"
+                                           FontSize="13"
+                                           TextColor="DimGray" />
+                                    <ProgressBar Progress="{Binding ProgresoRegulador}"
+                                                 ProgressColor="{Binding ColorBarraRegulador}" />
+                                </VerticalStackLayout>
+                            </Border>
+
+                            <Label Text="Electrodomésticos conectados"
+                                   FontFamily="OpenSansSemibold"
+                                   FontSize="14"
+                                   TextColor="DarkGreen" />
+                            <Label Text="Sin electrodomésticos conectados a este regulador."
+                                   FontSize="13"
+                                   TextColor="DimGray"
+                                   IsVisible="{Binding SinConectadosRegulador}" />
+
+                            <CollectionView ItemsSource="{Binding ElectrodomesticosRegulador}">
+                                <CollectionView.ItemTemplate>
+                                    <DataTemplate>
+                                        <Border BackgroundColor="Honeydew"
+                                                Stroke="DarkSeaGreen"
+                                                StrokeThickness="1"
+                                                StrokeShape="RoundRectangle 8"
+                                                Padding="10"
+                                                Margin="0,0,0,6">
+                                            <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
+                                                <VerticalStackLayout Grid.Column="0" Spacing="2">
+                                                    <Label Text="{Binding NombreElectrodomestico}"
+                                                           FontFamily="OpenSansSemibold"
+                                                           TextColor="DarkGreen" />
+                                                    <Label Text="{Binding potenciaWatts, StringFormat='Consumo: {0} W'}"
+                                                           FontSize="13"
+                                                           TextColor="DimGray" />
+                                                </VerticalStackLayout>
+                                                <Button Grid.Column="1"
+                                                        Text="Quitar"
+                                                        BackgroundColor="DarkGreen"
+                                                        TextColor="White"
+                                                        FontFamily="OpenSansSemibold"
+                                                        FontSize="12"
+                                                        CornerRadius="8"
+                                                        HeightRequest="36"
+                                                        Padding="10,4"
+                                                        VerticalOptions="Center"
+                                                        Clicked="BtnQuitarRegulador_Clicked" />
+                                            </Grid>
+                                        </Border>
+                                    </DataTemplate>
+                                </CollectionView.ItemTemplate>
+                            </CollectionView>
+                        </VerticalStackLayout>
+                    </Border>
+
+                    <!-- Perfiles de Instalación -->
+                    <Border BackgroundColor="White"
+                            Stroke="DarkSeaGreen"
+                            StrokeThickness="1.5"
+                            StrokeShape="RoundRectangle 10"
+                            Padding="14">
+                        <VerticalStackLayout Spacing="10">
+                            <Label Text="Perfiles de instalación"
+                                   FontFamily="OpenSansSemibold"
+                                   FontSize="15"
+                                   TextColor="DarkGreen" />
+                            <Border BackgroundColor="Honeydew"
+                                    Stroke="DarkSeaGreen"
+                                    StrokeThickness="1"
+                                    StrokeShape="RoundRectangle 10"
+                                    Padding="12,2">
+                                <Picker Title="Selecciona una instalación"
+                                        ItemsSource="{Binding InstalacionesGuardadas}"
+                                        SelectedItem="{Binding InstalacionSeleccionada}"
+                                        ItemDisplayBinding="{Binding NombreMostrar}" />
+                            </Border>
+
+                            <Border BackgroundColor="Honeydew"
+                                    Stroke="SeaGreen"
+                                    StrokeThickness="1.5"
+                                    StrokeShape="RoundRectangle 10"
+                                    Padding="12">
+                                <VerticalStackLayout Spacing="6">
+                                    <Label Text="{Binding TextoCapacidadInstalacion}"
+                                           FontFamily="OpenSansSemibold"
+                                           FontSize="14"
+                                           TextColor="DarkGreen" />
+                                    <Label Text="{Binding TextoConsumoInstalacion}"
+                                           FontSize="13"
+                                           TextColor="DimGray" />
+                                    <ProgressBar Progress="{Binding ProgresoInstalacion}"
+                                                 ProgressColor="{Binding ColorBarraInstalacion}" />
+                                </VerticalStackLayout>
+                            </Border>
+                        </VerticalStackLayout>
+                    </Border>
+
+                    <!-- Agregar nueva instalación / regulador -->
+                    <Border BackgroundColor="White"
+                            Stroke="DarkSeaGreen"
+                            StrokeThickness="1.5"
+                            StrokeShape="RoundRectangle 10"
+                            Padding="14">
+                        <VerticalStackLayout Spacing="12">
+                            <Label Text="Agregar nueva instalación / regulador"
+                                   FontFamily="OpenSansSemibold"
+                                   FontSize="15"
+                                   TextColor="DarkGreen" />
+
+                            <VerticalStackLayout Spacing="4">
+                                <Label Text="Tipo de perfil"
+                                       FontFamily="OpenSansSemibold"
+                                       TextColor="DarkGreen" />
+                                <Border BackgroundColor="Honeydew"
+                                        Stroke="DarkSeaGreen"
+                                        StrokeThickness="1"
+                                        StrokeShape="RoundRectangle 10"
+                                        Padding="12,2">
+                                    <Picker Title="Selecciona el tipo"
+                                            ItemsSource="{Binding TiposPerfil}"
+                                            SelectedItem="{Binding TipoNuevoPerfil}" />
+                                </Border>
+                            </VerticalStackLayout>
+
+                            <VerticalStackLayout Spacing="4" IsVisible="{Binding EsRegulador}">
+                                <Label Text="Nombre del regulador"
+                                       FontFamily="OpenSansSemibold"
+                                       TextColor="DarkGreen" />
+                                <Border BackgroundColor="Honeydew"
+                                        Stroke="DarkSeaGreen"
+                                        StrokeThickness="1"
+                                        StrokeShape="RoundRectangle 10"
+                                        Padding="12,2">
+                                    <Entry Placeholder="Ej. Koblenz ER-1200" Text="{Binding Nombre}" />
+                                </Border>
+                            </VerticalStackLayout>
+
+                            <Grid ColumnDefinitions="*,*" ColumnSpacing="10">
+                                <VerticalStackLayout Grid.Column="0" Spacing="4">
+                                    <Label Text="Soporte máximo (W)"
+                                           FontFamily="OpenSansSemibold"
+                                           TextColor="DarkGreen" />
+                                    <Border BackgroundColor="Honeydew"
+                                            Stroke="DarkSeaGreen"
+                                            StrokeThickness="1"
+                                            StrokeShape="RoundRectangle 10"
+                                            Padding="12,2">
+                                        <Entry Placeholder="Ej. 1200"
+                                               Keyboard="Numeric"
+                                               Text="{Binding SoporteWattsTexto}" />
+                                    </Border>
+                                </VerticalStackLayout>
+
+                                <VerticalStackLayout Grid.Column="1" Spacing="4">
+                                    <Label Text="Voltaje (V)"
+                                           FontFamily="OpenSansSemibold"
+                                           TextColor="DarkGreen" />
+                                    <Border BackgroundColor="Honeydew"
+                                            Stroke="DarkSeaGreen"
+                                            StrokeThickness="1"
+                                            StrokeShape="RoundRectangle 10"
+                                            Padding="12,2">
+                                        <Entry Placeholder="Ej. 120"
+                                               Keyboard="Numeric"
+                                               Text="{Binding VoltajeTexto}" />
+                                    </Border>
+                                </VerticalStackLayout>
+                            </Grid>
+
+                            <VerticalStackLayout Spacing="4" IsVisible="{Binding EsRegulador}">
+                                <Label Text="Amperes (A) (opcional si ingresas Watts)"
+                                       FontFamily="OpenSansSemibold"
+                                       TextColor="DarkGreen" />
+                                <Border BackgroundColor="Honeydew"
+                                        Stroke="DarkSeaGreen"
+                                        StrokeThickness="1"
+                                        StrokeShape="RoundRectangle 10"
+                                        Padding="12,2">
+                                    <Entry Placeholder="Ej. 10"
+                                           Keyboard="Numeric"
+                                           Text="{Binding AmperesTexto}" />
+                                </Border>
+                            </VerticalStackLayout>
+
+                            <Label Text="{Binding TextoResumenNuevoPerfil}"
+                                   FontSize="12"
+                                   FontFamily="OpenSansSemibold"
+                                   TextColor="SeaGreen" />
+
+                            <Button Text="Guardar perfil"
+                                    BackgroundColor="SeaGreen"
+                                    TextColor="White"
+                                    FontFamily="OpenSansSemibold"
+                                    FontSize="14"
+                                    CornerRadius="10"
+                                    HeightRequest="46"
+                                    Padding="14,10"
+                                    Margin="0,4,0,0" 
+                                    Command="{Binding GuardarPerfilCommand}"/>
+                        </VerticalStackLayout>
+                    </Border>
+                </VerticalStackLayout>
+            </ScrollView>
+        </Grid>
+    </Border>
+</ContentPage>
